@@ -51,6 +51,12 @@ pub struct PercpuBlock {
     pub cache_info: CacheInfo,
 }
 
+pub fn all_percpu_blocks() -> impl Iterator<Item = &'static PercpuBlock> {
+    ALL_PERCPU_BLOCKS
+        .iter()
+        .filter_map(|ptr| unsafe { ptr.load(Ordering::Acquire).as_ref() })
+}
+
 pub static ALL_PERCPU_BLOCKS: [AtomicPtr<PercpuBlock>; MAX_CPU_COUNT as usize] =
     [const { AtomicPtr::new(core::ptr::null_mut()) }; MAX_CPU_COUNT as usize];
 

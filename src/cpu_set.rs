@@ -45,6 +45,10 @@ impl CpuSet {
         }
     }
 
+    pub const fn empty() -> Self {
+        Self::new()
+    }
+
     pub fn all() -> Self {
         let mut set = Self::new();
         for i in 0..crate::cpu_count() {
