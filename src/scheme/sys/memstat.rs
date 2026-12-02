@@ -61,7 +61,7 @@ fn inner_maps(fpath_user: UserSliceRw, token: &mut CleanLockToken) -> Result<Vec
 
                     let mut rss_size = 0;
 
-                    // TODO: cheaper way to get RSS size
+                    // Walk mapped pages in the grant to compute resident set size.
                     for page in Page::range_inclusive(
                         base,
                         base.next_by(grant_info.page_count().saturating_sub(1)),

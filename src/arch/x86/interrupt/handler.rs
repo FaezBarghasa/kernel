@@ -280,8 +280,7 @@ macro_rules! exit_gs {
 
 #[macro_export]
 macro_rules! interrupt_stack {
-    // XXX: Apparently we cannot use $expr and check for bool exhaustiveness, so we will have to
-    // use idents directly instead.
+    // Note: macro_rules! cannot check bool exhaustiveness on $expr, so idents are matched directly.
     ($name:ident, |$stack:ident| $code:block) => {
         #[unsafe(naked)]
         pub unsafe extern "C" fn $name() {
