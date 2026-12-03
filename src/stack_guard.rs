@@ -26,6 +26,9 @@ static CANARY_INITIALIZED: core::sync::atomic::AtomicBool =
 /// Call once during early boot after entropy is available.
 pub fn init() {
     if CANARY_INITIALIZED.swap(true, Ordering::SeqCst) {
+        while KERNEL_CANARY.load(Ordering::Acquire) == 0 {
+            core::hint::spin_loop();
+        }
         return;
     }
 
