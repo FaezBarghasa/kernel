@@ -1,17 +1,17 @@
 {
   "app": "oxide-embed",
   "kind": "project-memory",
-  "project_id": "01a0bd64-bbf3-7214-875c-323ac69beb0e",
+  "project_id": "01a23a9c-7dbd-745a-b0c4-b0e36438c142",
   "project_name": "kernel",
   "schema_version": 1,
   "min_supported_schema_version": 1,
   "created_by": {
-    "oxide_embed_version": "0.3.0",
-    "timestamp": "2026-09-20T05:58:10.675392912Z"
+    "oxide_embed_version": "0.7.0",
+    "timestamp": "2026-12-03T06:34:24.061398282Z"
   },
   "updated_by": {
-    "oxide_embed_version": "0.3.0",
-    "timestamp": "2026-09-20T05:58:10.675413096Z"
+    "oxide_embed_version": "0.7.0",
+    "timestamp": "2026-12-03T06:34:24.061426777Z"
   },
   "storage": {
     "engine": "surrealdb",
@@ -20,12 +20,12 @@
   },
   "embedding": {
     "model": "qwen3-embedding-0.6b",
-    "file": "Qwen3-Embedding-0.6B-Q4_K_M.gguf",
+    "file": "model.safetensors",
     "dimension": 1024,
-    "quantization": "q4_k_m",
-    "pooling": "LastToken",
+    "quantization": "f32",
+    "pooling": "Mean",
     "normalized": true,
-    "vector_set_id": "eafbd9f1d27ab281d80f17b67c7f1bc492b336ca81a960e09660608c941e3036"
+    "vector_set_id": "45e362eebb0a24d0d099c3402ff07b1439db4592fca0756efc9cbc347b10574f"
   },
   "features": {
     "tree_sitter": true,

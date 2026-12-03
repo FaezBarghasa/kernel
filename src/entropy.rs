@@ -253,10 +253,10 @@ fn jitter_entropy_u64() -> u64 {
 
         let t2 = read_counter();
 
-        // Extract one bit from timing difference
+        // Fold multiple bits of timing delta so even-step invariant TSCs still contribute entropy
         let delta = t2.wrapping_sub(t1);
-        let bit = (delta & 1) as u64;
-        entropy |= bit << i;
+        let bit = ((delta ^ (delta >> 1) ^ (delta >> 3) ^ (delta.count_ones() as u64)) & 1) as u64;
+        entropy = entropy.rotate_left(1) ^ bit ^ ((delta >> 1) & 1);
 
         // Use dummy to prevent optimization
         core::hint::black_box(dummy);
