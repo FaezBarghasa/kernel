@@ -26,8 +26,7 @@ use syscall::EINTR;
 use crate::{
     context::{
         self,
-        memory::{AddrSpace, AddrSpaceInner, AddrSpaceWrapper},
-        ContextId, ContextLock,
+        memory::{AddrSpace, AddrSpaceInner, AddrSpaceWrapper}, ContextLock,
     },
     memory::PhysicalAddress,
     paging::{Page, VirtualAddress},
@@ -247,7 +246,7 @@ pub fn futex(
     let current_addrsp = AddrSpace::current(token)?;
 
     // Keep the address space locked so we can safely read from the physical address
-    let mut addr_space_guard = current_addrsp.acquire_read();
+    let addr_space_guard = current_addrsp.acquire_read();
 
     let target_virtaddr = VirtualAddress::new(addr);
     let target_physaddr = validate_and_translate_virt(&addr_space_guard, target_virtaddr)
@@ -425,7 +424,7 @@ pub fn futex(
                 }
                 Err(current_val) => {
                     // Lock is held, need to wait with PI
-                    let owner_tid = current_val & FUTEX_TID_MASK;
+                    let _owner_tid = current_val & FUTEX_TID_MASK;
 
                     // Check for owner death
                     if current_val & FUTEX_OWNER_DIED != 0 {

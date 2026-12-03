@@ -127,7 +127,7 @@ pub unsafe fn get_kvm_support() -> Option<&'static KvmSupport> {
         .as_ref()
 }
 
-pub unsafe fn init() -> bool {
+pub unsafe fn init() -> bool { unsafe {
     let Some(kvm_support) = get_kvm_support() else {
         return false;
     };
@@ -154,7 +154,7 @@ pub unsafe fn init() -> bool {
     x86::msr::wrmsr(0x4b56_4d01, (phys_addr as u64) | 1);
 
     true
-}
+}}
 
 // Low-overhead TSC reading and frequency tracking for QoS and scheduler
 static TSC_FREQUENCY: AtomicU64 = AtomicU64::new(0);

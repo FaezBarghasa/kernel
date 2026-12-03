@@ -728,7 +728,7 @@ impl Vmx {
         let ds_ar: u32 = 0xC093; // G=1, DB=1, P=1, DPL=0, type=0x3 (data, read/write, accessed)
         let tr_ar: u32 = 0x008B; // P=1, type=0xB (64-bit TSS, busy)
         let ldtr_ar: u32 = 0x0082; // P=1, type=0x2 (LDT)
-        let unusable_ar: u32 = 0x0001_0000; // Unusable
+        let _unusable_ar: u32 = 0x0001_0000; // Unusable
 
         unsafe {
             vmwrite(VMCS_GUEST_CR0, guest_cr0)?;

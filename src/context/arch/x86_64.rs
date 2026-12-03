@@ -156,7 +156,7 @@ impl Context {
                 stack_top = stack_top.sub(core::mem::size_of::<usize>());
                 stack_top
                     .cast::<usize>()
-                    .write(crate::interrupt::syscall::enter_usermode as usize);
+                    .write(crate::interrupt::syscall::enter_usermode as *const () as usize);
             }
 
             stack_top = stack_top.sub(core::mem::size_of::<usize>());
@@ -185,7 +185,7 @@ impl crate::context::Context {
         unsafe { self.kfx.as_ptr().cast::<FloatRegisters>().read() }
     }
 
-    pub fn set_fx_regs(&mut self, mut new: FloatRegisters) {
+    pub fn set_fx_regs(&mut self, new: FloatRegisters) {
         unsafe {
             self.kfx.as_mut_ptr().cast::<FloatRegisters>().write(new);
         }
@@ -294,7 +294,7 @@ pub unsafe fn switch_to(prev: &mut crate::context::Context, next: &mut crate::co
         let use_xsave = features.contains(FeatureFlags::XSAVE);
 
         // --- Phase 2.4: Lazy Switching Core Logic ---
-        let mut cr0 = controlregs::cr0();
+        let cr0 = controlregs::cr0();
 
         // If TS is not set, the current FPU state belongs to 'prev' and is modified. We must save it.
         // Optimization: This avoids saving if the previous process never touched AVX.

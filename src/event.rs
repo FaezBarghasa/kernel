@@ -1,6 +1,6 @@
 use alloc::{collections::VecDeque, sync::Arc};
 use core::sync::atomic::{AtomicUsize, Ordering};
-use hashbrown::{HashMap, HashSet};
+use hashbrown::HashMap;
 use spin::Once;
 
 use crate::{

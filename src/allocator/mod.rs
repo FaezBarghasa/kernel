@@ -6,7 +6,7 @@ use core::sync::atomic::{AtomicUsize, Ordering};
 use spin::Mutex;
 
 use crate::{
-    memory::{Frame, PhysicalAddress, PAGE_SIZE},
+    memory::Frame,
     topology::NumaNodeId,
 };
 

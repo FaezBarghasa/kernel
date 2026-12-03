@@ -2,7 +2,6 @@ use crate::{
     context::{context::Context, ContextLock, ContextRef},
     percpu::PercpuBlock,
     scheduler,
-    scheme::SchemeNamespace,
     sync::CleanLockToken,
     syscall::error::Result,
 };

@@ -9,7 +9,7 @@ use crate::{
 pub const JITTER_TOLERANCE_NS: u64 = 1_000_000; // 1ms
 
 /// Monitor and adjust CPU core frequency based on the EEVDF scheduler lag.
-pub fn monitor_and_scale(cpu_id: LogicalCpuId) {
+pub fn monitor_and_scale(_cpu_id: LogicalCpuId) {
     let scheduler = scheduler();
     let ring = &scheduler.run_queue.non_rt_ring;
     let count = ring.len();

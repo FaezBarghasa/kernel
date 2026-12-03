@@ -1,8 +1,7 @@
 #![forbid(unsafe_code)]
 
 use alloc::vec::Vec;
-use alloc::sync::Arc;
-use crate::paging::{Page, PageFlags, RmmA, PhysicalAddress, VirtualAddress, PAGE_SIZE};
+use crate::paging::PAGE_SIZE;
 use crate::context::memory::Provider;
 use crate::context::contexts;
 
@@ -38,9 +37,9 @@ pub fn check_fragmentation() -> f32 {
 pub fn coalesce_huge_pages() {
     let contexts_guard = contexts().read();
     
-    for (&context_id, context_lock) in contexts_guard.iter() {
+    for (&_context_id, context_lock) in contexts_guard.iter() {
         crate::memory::with_clean_lock_token(|token| {
-            let mut context = context_lock.write(token.token());
+            let context = context_lock.write(token.token());
             if let Some(addr_space_wrapper) = context.addr_space.clone() {
                 let mut addr_space = addr_space_wrapper.acquire_write();
                 let mut to_compact = Vec::new();
@@ -58,7 +57,7 @@ pub fn coalesce_huge_pages() {
                     }
                 }
 
-                for (start_page, page_count, flags) in to_compact {
+                for (start_page, _page_count, flags) in to_compact {
                     // Check if pages are already contiguous
                     let mut contiguous = true;
                     let mut phys_addrs = Vec::new();

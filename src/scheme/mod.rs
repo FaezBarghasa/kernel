@@ -14,9 +14,9 @@ use crate::{
     },
     sync::CleanLockToken,
     syscall::{
-        data::{Map, Stat},
-        error::{Error, Result, ENODEV, ENOSYS},
-        flag::{CallFlags, EventFlags, MapFlags, MunmapFlags},
+        data::Map,
+        error::{Error, Result, ENOSYS},
+        flag::{CallFlags, EventFlags, MunmapFlags},
         usercopy::{UserSliceRo, UserSliceRw, UserSliceWo},
     },
 };

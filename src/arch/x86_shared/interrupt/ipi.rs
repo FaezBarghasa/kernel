@@ -1,5 +1,5 @@
 use crate::{
-    context, device::local_apic::the_local_apic, interrupt, percpu::PercpuBlock,
+    context, device::local_apic::the_local_apic, percpu::PercpuBlock,
     sync::CleanLockToken,
 };
 

@@ -9,7 +9,7 @@ pub static COM2: Mutex<SerialKind> = Mutex::new(SerialKind::NotPresent);
 
 pub static LPSS: Mutex<SerialKind> = Mutex::new(SerialKind::NotPresent);
 
-pub unsafe fn init() {
+pub unsafe fn init() { unsafe {
     #[cfg(feature = "system76_ec_debug")]
     super::system76_ec::init();
 
@@ -58,4 +58,4 @@ pub unsafe fn init() {
     if lpss.init().is_ok() {
         *LPSS.lock() = SerialKind::Ns16550u32(lpss);
     }
-}
+}}

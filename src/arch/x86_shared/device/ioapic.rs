@@ -8,14 +8,11 @@ use crate::acpi::madt::{self, Madt, MadtEntry, MadtIntSrcOverride, MadtIoApic};
 
 use crate::{
     arch::interrupt::irq,
-    memory::{Frame, KernelMapper},
-    paging::{entry::EntryFlags, Page, PageFlags, PhysicalAddress},
+    memory::KernelMapper,
 };
 
-use super::{local_apic::ApicId, pic};
+use super::local_apic::ApicId;
 use crate::arch::cpuid::cpuid;
-#[cfg(target_arch = "x86_64")]
-use {crate::memory::RmmA, rmm::Arch};
 
 pub struct IoApicRegs {
     pointer: *const u32,
@@ -312,7 +309,7 @@ pub unsafe fn handle_src_override(src_override: &'static MadtIntSrcOverride) {
 }
 
 #[allow(dead_code)]
-pub unsafe fn init(active_table: &mut KernelMapper) {
+pub unsafe fn init(_active_table: &mut KernelMapper) {
     unsafe {
         let bsp_apic_id = ApicId::new(u32::from(cpuid().get_feature_info().expect("no cpuid feature info").initial_local_apic_id()));
 

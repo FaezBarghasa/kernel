@@ -12,7 +12,6 @@ pub mod slab;
 
 use core::{
     cell::SyncUnsafeCell,
-    mem,
     num::NonZeroUsize,
     sync::atomic::{AtomicUsize, Ordering},
 };

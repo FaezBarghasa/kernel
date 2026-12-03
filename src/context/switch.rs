@@ -1,14 +1,13 @@
 //! # Context Switching
 
 use crate::{
-    context::{contexts, Context},
+    context::contexts,
     percpu::PercpuBlock,
     scheduler,
     sync::CleanLockToken,
     time,
 };
 use alloc::sync::Arc;
-use core::ops::Bound;
 
 pub enum SwitchResult {
     Switched,

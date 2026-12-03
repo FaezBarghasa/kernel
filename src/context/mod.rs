@@ -27,7 +27,7 @@ pub use self::context::Context;
 
 
 pub fn try_current() -> Option<alloc::sync::Arc<ContextLock>> {
-    let cpu_id = crate::cpu_id();
+    let _cpu_id = crate::cpu_id();
     let current_id = crate::percpu::PercpuBlock::current().context_id.get();
     if current_id == 0 {
         return None;

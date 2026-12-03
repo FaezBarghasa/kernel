@@ -42,8 +42,6 @@ impl CpuTopology {
 pub static CPU_TOPOLOGY: CpuTopology = CpuTopology;
 
 pub mod governor;
-#[cfg(target_arch = "x86_64")]
-pub use crate::arch::x86_64::amd_3d_vcache;
 
 pub fn thread_set_affinity(
     pid: usize,

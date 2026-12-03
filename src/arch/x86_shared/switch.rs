@@ -2,7 +2,7 @@ use crate::context::{arch::Context as ArchContext, Context};
 use core::arch::asm;
 
 #[cfg(target_arch = "x86_64")]
-pub unsafe fn switch_to(prev: *mut Context, next: *mut Context) {
+pub unsafe fn switch_to(prev: *mut Context, next: *mut Context) { unsafe {
     use core::mem::offset_of;
     let prev = &mut *prev;
     let next = &mut *next;
@@ -64,7 +64,7 @@ pub unsafe fn switch_to(prev: *mut Context, next: *mut Context) {
 
         options(preserves_flags)
     );
-}
+}}
 
 #[cfg(target_arch = "x86")]
 pub unsafe fn switch_to(prev: *mut Context, next: *mut Context) {
@@ -97,7 +97,7 @@ pub unsafe fn switch_to(prev: *mut Context, next: *mut Context) {
     );
 }
 
-pub unsafe fn switch_to_first(next: *mut crate::context::Context) {
+pub unsafe fn switch_to_first(next: *mut crate::context::Context) { unsafe {
     let next = &mut *next;
     let next_arch = &mut next.arch;
 
@@ -139,4 +139,4 @@ pub unsafe fn switch_to_first(next: *mut crate::context::Context) {
             options(preserves_flags)
         );
     }
-}
+}}

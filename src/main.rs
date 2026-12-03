@@ -32,7 +32,7 @@ extern crate alloc;
 #[macro_use]
 extern crate bitflags;
 
-use crate::{consts::*, context::switch::SwitchResult, scheme::SchemeNamespace};
+use crate::{consts::*, context::switch::SwitchResult};
 use core::sync::atomic::{AtomicU32, Ordering};
 
 #[macro_use]

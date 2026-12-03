@@ -8,7 +8,6 @@ use crate::{
     context::{
         context::SyscallFrame,
         memory::{AddrSpace, Grant, PageSpan},
-        ContextRef,
     },
     event,
     scheme::GlobalSchemes,

@@ -33,9 +33,9 @@ impl SerialPort<Pio<u8>> {
 }
 
 impl SerialPort<Mmio<u32>> {
-    pub unsafe fn new(base: usize) -> &'static mut Self {
+    pub unsafe fn new(base: usize) -> &'static mut Self { unsafe {
         &mut *(base as *mut Self)
-    }
+    }}
 }
 
 impl<T: Io> SerialPort<T>

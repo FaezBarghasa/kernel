@@ -2,7 +2,7 @@
 //!
 //! Defines the structure and handling logic for interrupts and exceptions.
 
-use crate::{ptrace, stack_guard, syscall, syscall::flag::*};
+use crate::{ptrace, stack_guard, syscall};
 
 // Ensure the alternative macro is available
 use crate::alternative;
@@ -186,6 +186,6 @@ pub extern "C" fn syscall_handler(stack: &mut InterruptStack) {
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn interrupt_handler(stack: &mut InterruptStack) {
+pub unsafe extern "C" fn interrupt_handler(_stack: &mut InterruptStack) {
     // Dispatch interrupt
 }

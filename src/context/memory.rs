@@ -95,7 +95,7 @@ impl Grant {
         span: PageSpan,
         flags: PageFlags<RmmA>,
         mapper: &mut PageMapper,
-        flusher: &mut TlbShootdownActions,
+        _flusher: &mut TlbShootdownActions,
         _shared: bool,
     ) -> SysResult<Self> {
         let frames = memory::allocate_p2frame(span.count as u32).ok_or(Error::new(ENOMEM))?;
@@ -430,17 +430,17 @@ impl UTableWrapper {
         virt: VirtualAddress,
         phys: PhysicalAddress,
         flags: PageFlags<RmmA>,
-    ) -> Option<rmm::PageFlush<RmmA>> {
+    ) -> Option<rmm::PageFlush<RmmA>> { unsafe {
         self.0.map_phys(virt, phys, flags)
-    }
+    }}
 
     #[cfg(not(feature = "no-mmu"))]
     pub unsafe fn unmap(
         &mut self,
         virt: VirtualAddress,
-    ) -> Option<rmm::PageFlush<RmmA>> {
+    ) -> Option<rmm::PageFlush<RmmA>> { unsafe {
         self.0.unmap(virt, false)
-    }
+    }}
 
     #[cfg(feature = "no-mmu")]
     pub unsafe fn unmap(
@@ -691,7 +691,7 @@ impl AddrSpaceInner {
         let mapper = kernel_mapper
             .get_mut()
             .expect("failed to lock kernel mapper");
-        let mut flusher = TlbShootdownActions::new();
+        let _flusher = TlbShootdownActions::new();
 
         let start_page = Page::containing_address(start);
         let end_page = Page::containing_address(VirtualAddress::new(start.data() + size - 1));

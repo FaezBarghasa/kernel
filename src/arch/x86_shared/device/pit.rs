@@ -31,16 +31,16 @@ pub const CHAN0_DIVISOR: u16 = 4847;
 // Calculated interrupt period in nanoseconds based on divisor and period
 pub const RATE: u128 = (CHAN0_DIVISOR as u128 * PERIOD_FS) / 1_000_000;
 
-pub unsafe fn init() {
+pub unsafe fn init() { unsafe {
     // Initialize in one-shot mode with a default divisor
     oneshot(CHAN0_DIVISOR);
-}
+}}
 
-pub unsafe fn oneshot(divisor: u16) {
+pub unsafe fn oneshot(divisor: u16) { unsafe {
     command().write(SELECT_CHAN0 | ACCESS_LOHI | MODE_0);
     chan0().write(divisor as u8);
     chan0().write((divisor >> 8) as u8);
-}
+}}
 
 pub unsafe fn read() -> u16 {
     unsafe {

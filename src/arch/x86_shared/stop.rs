@@ -93,7 +93,7 @@ fn userspace_acpi_shutdown(token: &mut CleanLockToken) {
 }
 
 /// Stops the system.
-pub unsafe fn kstop(token: &mut CleanLockToken) -> ! {
+pub unsafe fn kstop(_token: &mut CleanLockToken) -> ! {
     unsafe {
         info!("Running kstop()");
 

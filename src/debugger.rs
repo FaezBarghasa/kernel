@@ -32,7 +32,7 @@ pub unsafe fn debugger(target_id: Option<*const ContextLock>, token: &mut CleanL
 
     let contexts_guard = crate::context::contexts();
     let contexts = contexts_guard.read();
-    for (id, context_lock) in contexts.iter() {
+    for (_id, context_lock) in contexts.iter() {
         if target_id.map_or(false, |target_id| Arc::as_ptr(context_lock) != target_id) {
             continue;
         }

@@ -225,7 +225,7 @@ pub fn breakpoint_callback(
         let session = percpu.ptrace_session.borrow().as_ref()?.upgrade()?;
 
         let mut data = session.data.lock();
-        let breakpoint = data.breakpoint?; // only go to sleep if there's a breakpoint
+        let _breakpoint = data.breakpoint?; // only go to sleep if there's a breakpoint
 
         // In case no tracer is waiting, make sure the next one gets the memo
         data.breakpoint

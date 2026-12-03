@@ -12,7 +12,6 @@
 //! Memory barriers ensure correct ordering across CPU cores.
 
 use alloc::{
-    boxed::Box,
     collections::{BTreeMap, VecDeque},
     string::String,
     sync::Arc,
@@ -28,20 +27,17 @@ use crate::{
         self,
         file::InternalFlags,
         memory::{AddrSpaceWrapper, Grant, PageSpan},
-        ContextId,
     },
     memory::{
-        allocate_frame, deallocate_frame, Frame, KernelMapper, PhysicalAddress, RmmA, RmmArch,
+        Frame, RmmA, RmmArch,
         PAGE_SIZE,
     },
-    paging::{Page, PageFlags, VirtualAddress},
+    paging::{Page, VirtualAddress},
     scheme::{CallerCtx, KernelScheme, OpenResult},
     sync::{CleanLockToken, IpcCriticalGuard, OptimizedWaitQueue},
     syscall::{
         data::Map,
-        error::{Error, Result, EBADF, EINVAL, EIO, ENOMEM, EOVERFLOW, ESPIPE},
-        flag::{MapFlags, O_CLOEXEC, O_RDWR},
-        number::*,
+        error::{Error, Result, EBADF, EINVAL, EIO, ENOMEM, EOVERFLOW},
         usercopy::{UserSliceRo, UserSliceWo},
     },
 };

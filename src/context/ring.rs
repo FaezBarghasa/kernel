@@ -1,6 +1,5 @@
 #![forbid(unsafe_code)]
 
-use alloc::sync::Arc;
 use core::sync::atomic::{AtomicUsize, Ordering};
 use spin::Mutex;
 

@@ -1,5 +1,5 @@
 use crate::{
-    context::{contexts, ContextRef, Status},
+    context::{contexts, Status},
     cpu_stats::{get_context_switch_count, get_contexts_count, irq_counts},
     percpu::get_all_stats,
     sync::CleanLockToken,

@@ -15,9 +15,7 @@
 //! - `memory`: Memory management syscalls (e.g., `sys_mlockall`).
 //! - `personality`: Foreign ABI detection and syscall redirection.
 
-pub use self::debug::*;
 pub use self::usercopy::validate_region;
-pub use self::process::exit_this_context;
 pub use self::fs::copy_path_to_buf;
 
 #[macro_export]
@@ -45,7 +43,6 @@ macro_rules! ptrace_event {
         }
     };
 }
-pub use ptrace_event;
 pub use ::syscall::{
     data, error, flag, flag::EventFlags, io, number, EnvRegisters, FloatRegisters, IntRegisters,
 };

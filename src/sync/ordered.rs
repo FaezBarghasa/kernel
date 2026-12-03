@@ -9,7 +9,7 @@
 //! If locks are alwayes acquired in level order on all threads, then one cannot have a deadlock
 //! involving only acquireng locks.
 use alloc::{sync::Arc, vec::Vec};
-use core::{marker::PhantomData, sync::atomic::Ordering};
+use core::marker::PhantomData;
 
 use crate::context::{self, ContextRef};
 

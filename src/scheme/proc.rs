@@ -622,7 +622,7 @@ impl KernelScheme for ProcScheme {
         kind.kwriteoff(id, context, buf, token)
     }
 
-    fn kfpath(&self, id: usize, buf: UserSliceWo, token: &mut CleanLockToken) -> Result<usize> {
+    fn kfpath(&self, _id: usize, buf: UserSliceWo, _token: &mut CleanLockToken) -> Result<usize> {
         buf.copy_common_bytes_from_slice("/scheme/kernel.proc/".as_bytes())
     }
 

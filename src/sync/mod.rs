@@ -3,7 +3,6 @@
 //! This module contains synchronization types essential for thread safety and real-time guarantees.
 
 use core::{
-    cell::UnsafeCell,
     ops::{Deref, DerefMut},
     sync::atomic::{AtomicUsize, Ordering},
 };

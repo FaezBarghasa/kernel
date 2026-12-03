@@ -167,7 +167,7 @@ pub unsafe fn set_userspace_io_allowed(allowed: bool, pcr: &mut ProcessorControl
     }
 }
 
-pub unsafe fn install_pcr(pcr_ptr: *mut ProcessorControlRegion) {
+pub unsafe fn install_pcr(pcr_ptr: *mut ProcessorControlRegion) { unsafe {
     let pcr = &mut *pcr_ptr;
     x86::msr::wrmsr(x86::msr::IA32_GS_BASE, pcr as *mut _ as u64);
     x86::msr::wrmsr(x86::msr::IA32_KERNEL_GSBASE, pcr as *mut _ as u64);
@@ -178,4 +178,4 @@ pub unsafe fn install_pcr(pcr_ptr: *mut ProcessorControlRegion) {
     };
     dtables::lgdt(&gdtr);
     x86::task::load_tr(SegmentSelector::new(GDT_TSS, Ring::Ring0));
-}
+}}

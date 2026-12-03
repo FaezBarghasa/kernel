@@ -1,6 +1,6 @@
 //! # Context Reaping
 
-use crate::context::{Context, Status};
+use crate::context::Context;
 
 pub fn reap_grants() {
     // Placeholder: This is where we would lock global context list

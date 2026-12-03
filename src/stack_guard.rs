@@ -196,11 +196,11 @@ pub struct ShadowStack {
 impl ShadowStack {
     pub fn new() -> Result<Self, &'static str> {
         use crate::{
-            arch::paging::{Page, PageFlags, VirtualAddress},
-            memory::{Frame, KernelMapper, RmmA, PAGE_SIZE},
+            arch::paging::PageFlags,
+            memory::KernelMapper,
         };
         use rmm::Arch;
-        use x86::{bits64::task::TaskStateSegment, controlregs, msr};
+        
 
         // Allocate Shadow Stack Page
         let frame =
@@ -360,9 +360,9 @@ impl Clone for ShadowStack {
 
 #[cfg(target_arch = "x86_64")]
 pub unsafe fn enable_shadow_stack() -> Result<(), &'static str> {
-    use crate::memory::RmmA;
+    
     use core::arch::x86_64::__cpuid;
-    use rmm::{Arch as RmmArch, PhysicalAddress, TableKind};
+    
     use x86::{
         controlregs::{cr4, cr4_write, Cr4},
         msr::{rdmsr, wrmsr},

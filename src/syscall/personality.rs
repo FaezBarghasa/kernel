@@ -197,7 +197,7 @@ pub fn redirect_foreign_syscall(
 /// Redirect to Linux compatibility server
 fn redirect_to_linux_server(args: SyscallArgs, _token: &mut CleanLockToken) -> Result<usize> {
     // Package args into IPC message
-    let msg = create_syscall_message(PersonalityABI::Linux, args);
+    let _msg = create_syscall_message(PersonalityABI::Linux, args);
 
     // Send to linux-compat-server scheme
     // For now, return ENOSYS until server is implemented
@@ -207,14 +207,14 @@ fn redirect_to_linux_server(args: SyscallArgs, _token: &mut CleanLockToken) -> R
 
 /// Redirect to Windows compatibility server
 fn redirect_to_windows_server(args: SyscallArgs, _token: &mut CleanLockToken) -> Result<usize> {
-    let msg = create_syscall_message(PersonalityABI::Windows, args);
+    let _msg = create_syscall_message(PersonalityABI::Windows, args);
 
     Err(Error::new(ENOSYS))
 }
 
 /// Redirect to Android compatibility server
 fn redirect_to_android_server(args: SyscallArgs, _token: &mut CleanLockToken) -> Result<usize> {
-    let msg = create_syscall_message(PersonalityABI::Android, args);
+    let _msg = create_syscall_message(PersonalityABI::Android, args);
 
     Err(Error::new(ENOSYS))
 }
@@ -244,16 +244,16 @@ fn create_syscall_message(abi: PersonalityABI, args: SyscallArgs) -> ZeroCopyMes
 }
 
 /// Set the personality for the current context
-pub fn set_personality(abi: PersonalityABI, token: &mut CleanLockToken) -> Result<()> {
+pub fn set_personality(_abi: PersonalityABI, _token: &mut CleanLockToken) -> Result<()> {
     // This would be called by exec() when loading a foreign binary
     Ok(())
 }
 
 /// Register a personality server for handling foreign syscalls
 pub fn register_personality_server(
-    abi: PersonalityABI,
-    scheme_id: SchemeId,
-    handle: usize,
+    _abi: PersonalityABI,
+    _scheme_id: SchemeId,
+    _handle: usize,
     _token: &mut CleanLockToken,
 ) -> Result<()> {
     // Personality servers register themselves on startup

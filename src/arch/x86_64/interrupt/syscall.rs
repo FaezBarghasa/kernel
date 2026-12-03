@@ -26,7 +26,7 @@ pub unsafe fn init() {
 
         msr::wrmsr(msr::IA32_STAR, u64::from(star_high) << 32);
         #[expect(clippy::fn_to_numeric_cast)]
-        msr::wrmsr(msr::IA32_LSTAR, syscall_instruction_entry as u64);
+        msr::wrmsr(msr::IA32_LSTAR, syscall_instruction_entry as *const () as u64);
 
         // DF needs to be cleared, required by the compiler ABI. If DF were not part of FMASK,
         // userspace would be able to reverse the direction of in-kernel REP MOVS/STOS/(CMPS/SCAS), and
@@ -69,7 +69,7 @@ pub unsafe fn init() {
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn syscall_instruction(stack: *mut InterruptStack) {
+pub unsafe extern "C" fn syscall_instruction(stack: *mut InterruptStack) { unsafe {
     let _guard = ptrace::set_process_regs(&mut *stack);
 
     let mut token = CleanLockToken::new();
@@ -107,7 +107,7 @@ pub unsafe extern "C" fn syscall_instruction(stack: *mut InterruptStack) {
     stack_guard::check_kernel_canary();
 
     ptrace::breakpoint_callback(PTRACE_STOP_POST_SYSCALL, None, &mut token);
-}
+}}
 
 #[unsafe(naked)]
 #[unsafe(no_mangle)]

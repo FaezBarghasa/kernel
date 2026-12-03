@@ -2,9 +2,8 @@
 
 use alloc::collections::BTreeMap;
 use alloc::vec::Vec;
-use alloc::sync::Arc;
 use spin::Mutex;
-use crate::paging::{Page, PageFlags, RmmA, PhysicalAddress, VirtualAddress, PAGE_SIZE};
+use crate::paging::{PhysicalAddress, PAGE_SIZE};
 use crate::context::memory::Provider;
 use crate::context::contexts;
 
@@ -92,7 +91,7 @@ pub fn scan_and_evict() {
     // We will collect pages to evict/scan to avoid holding lock over contexts map
     for (&context_id, context_lock) in contexts_guard.iter() {
         crate::memory::with_clean_lock_token(|token| {
-            let mut context = context_lock.write(token.token());
+            let context = context_lock.write(token.token());
             if let Some(addr_space_wrapper) = context.addr_space.clone() {
                 let mut addr_space_guard = addr_space_wrapper.acquire_write();
                 let crate::context::memory::AddrSpaceInner { table, grants, used_by, .. } = &mut *addr_space_guard;

@@ -8,7 +8,7 @@ use crate::{
 };
 use alloc::sync::Arc;
 use spin::RwLock;
-use syscall::{schemev2::NewFdFlags, RwFlags, O_APPEND, O_NONBLOCK};
+use syscall::{RwFlags, O_APPEND, O_NONBLOCK};
 
 /// A file description
 #[derive(Clone, Copy, Debug)]

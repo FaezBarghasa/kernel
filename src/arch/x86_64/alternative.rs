@@ -35,7 +35,7 @@ pub unsafe fn apply_alternatives() {
         )
     };
 
-    for reloc in relocs {
+    for _reloc in relocs {
         // Implementation for applying relocs
     }
 }

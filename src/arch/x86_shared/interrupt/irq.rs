@@ -8,7 +8,6 @@ use crate::{
         ioapic, local_apic, pic, pit,
         serial::{COM1, COM2},
     },
-    interrupt,
     ipi::{ipi, IpiKind, IpiTarget},
     percpu::PercpuBlock,
     scheme::{irq::irq_trigger, serio::serio_input},
@@ -16,10 +15,6 @@ use crate::{
     time,
 };
 
-#[cfg(target_arch = "x86_64")]
-use crate::{
-    conditional_swapgs_back_paranoid, conditional_swapgs_paranoid, nop, swapgs_iff_ring3_fast,
-};
 
 #[repr(u8)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
